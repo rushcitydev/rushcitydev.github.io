@@ -1,37 +1,990 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- انتقال خودکار بعد از ۰ ثانیه -->
-    <meta http-equiv="refresh" content="0; url=https://http://rushcity.dpdns.org">
-    
-    <!-- انتقال با جاوا اسکریپت (برای اطمینان بیشتر) -->
-    <script>
-        window.location.replace("https://http://rushcity.dpdns.org");
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>راش سیتی | ماجراجویی آنلاین سه‌بعدی</title>
 
-    <title>در حال انتقال به راش سیتی...</title>
-    
-    <style>
-        body {
-            background-color: #0a0a1a;
-            color: #ffd700;
-            font-family: Tahoma, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-    </style>
+<!-- ===== SEO ===== -->
+<meta name="description" content="راش سیتی، بازی ماجراجویی آنلاین سه‌بعدی. شغل بگیر، بساز، غذا بپز و با دوستات بازی کن!">
+<meta name="keywords" content="راش سیتی, Rush City, بازی آنلاین, بازی سه بعدی, بازی موبایل, ماجراجویی">
+<meta name="author" content="Rush City Studio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://rushcity.de5.net/">
+
+<!-- ===== Open Graph ===== -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rushcity.de5.net/">
+<meta property="og:title" content="راش سیتی | ماجراجویی آنلاین سه‌بعدی">
+<meta property="og:description" content="شغل بگیر، بساز، غذا بپز و با دوستات توی یه شهر زنده بازی کن!">
+<meta property="og:image" content="https://rushcity.de5.net/images/icon.png">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="Rush City">
+
+<!-- ===== Twitter Card ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="راش سیتی | ماجراجویی آنلاین سه‌بعدی">
+<meta name="twitter:description" content="شغل بگیر، بساز، غذا بپز و با دوستات بازی کن!">
+<meta name="twitter:image" content="https://rushcity.de5.net/images/icon.png">
+
+<!-- ===== آیکون‌ها ===== -->
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+
+<!-- ===== فونت ===== -->
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+<!-- ===== JSON-LD ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Rush City",
+  "alternateName": "راش سیتی",
+  "description": "بازی ماجراجویی آنلاین سه‌بعدی با شغل، ساخت‌وساز، آشپزی و مولتی‌پلیر",
+  "url": "https://rushcity.de5.net/",
+  "image": "https://rushcity.de5.net/images/icon.png",
+  "genre": ["Adventure", "Multiplayer", "Simulation"],
+  "gamePlatform": ["Android"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Android",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IRR"},
+  "publisher": {"@type": "Organization", "name": "Rush City Studio", "email": "hoseinheidari1029@gmail.com"}
+}
+</script>
+
+<style>
+:root{
+  --bg:#09090b;
+  --surface:#18181b;
+  --primary:#facc15;
+  --primary-glow:rgba(250,204,21,0.4);
+  --blue:#3b82f6;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --green:#22c55e;
+  --text:#fff;
+  --muted:#a1a1aa;
+  --border:rgba(255,255,255,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',Tahoma,sans-serif;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  background:var(--bg);color:var(--text);line-height:1.8;
+  min-height:100vh;padding:10px;padding-bottom:90px;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(250,204,21,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(168,85,247,0.08) 0%, transparent 40%);
+  background-attachment:fixed;
+}
+
+/* ===== لودینگ ===== */
+#preloader{
+  position:fixed;inset:0;z-index:99999;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  transition:opacity .6s ease,visibility .6s;
+}
+#preloader.hidden{opacity:0;visibility:hidden;}
+.loader-logo{
+  font-size:56px;font-weight:900;letter-spacing:-2px;
+  background:linear-gradient(135deg,#fff,var(--primary),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:pulse-text 1.4s ease-in-out infinite;
+}
+.loader-bar{width:200px;height:4px;background:rgba(255,255,255,0.08);border-radius:4px;margin-top:24px;overflow:hidden;}
+.loader-progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--pink));animation:load-progress 1.1s ease-out forwards;box-shadow:0 0 15px var(--primary-glow);}
+@keyframes load-progress{to{width:100%;}}
+@keyframes pulse-text{0%,100%{opacity:1;}50%{opacity:.45;}}
+
+/* ===== هدر کارتی ===== */
+.header{
+  background:linear-gradient(135deg,#1a1a2e,#2a1a3e);
+  padding:16px;text-align:center;border-radius:14px;
+  margin-bottom:10px;border:1px solid rgba(250,204,21,0.35);
+  box-shadow:0 0 30px rgba(250,204,21,0.08);
+  position: relative;
+  z-index: 10;
+}
+.header h1{font-size:19px;font-weight:900;color:var(--primary);letter-spacing:-.5px;}
+.header .sub{font-size:10px;color:var(--pink);margin-top:3px;font-weight:700;letter-spacing:1.5px;}
+
+/* ===== کارت ===== */
+.card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(250,204,21,0.18);
+  border-radius:14px;padding:16px;margin-bottom:10px;
+}
+.card-title{font-size:14px;font-weight:900;margin-bottom:12px;text-align:center;color:var(--primary);}
+.loading{text-align:center;color:#888;padding:12px;font-size:12px;}
+.loading-err{text-align:center;color:#e94560;padding:12px;font-size:12px;}
+
+/* ===== دکمه‌ها ===== */
+.btn{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--primary),#f59e0b);
+  color:#000;border:none;padding:13px;border-radius:11px;
+  font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;
+  text-align:center;margin-top:8px;font-family:inherit;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--primary-glow);}
+.btn-red{background:linear-gradient(135deg,var(--pink),#f43f5e);color:#fff;}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#7c3aed);color:#fff;}
+.btn-green{background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;}
+.btn-pulse{animation:glow-pulse 2.6s ease-in-out infinite;}
+@keyframes glow-pulse{
+  0%,100%{box-shadow:0 10px 25px var(--primary-glow);}
+  50%{box-shadow:0 10px 30px var(--primary-glow),0 0 60px var(--primary-glow);}
+}
+.btn-row{display:flex;gap:8px;margin-top:8px;}
+.btn-row .btn{margin-top:0;flex:1;}
+
+.dl{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px;border-radius:11px;font-size:13px;font-weight:900;
+  text-decoration:none;margin-top:8px;color:#fff;
+  transition:transform .2s;
+}
+.dl:hover{transform:translateY(-2px);}
+.dl-vip{background:linear-gradient(135deg,var(--primary),#f59e0b);color:#000;box-shadow:0 0 20px var(--primary-glow);}
+.dl-dark{background:#252525;border:1px solid #3a3a3a;}
+
+/* ===== فرم ===== */
+.input{
+  width:100%;padding:11px;border-radius:10px;
+  border:1px solid rgba(250,204,21,0.25);
+  background:rgba(0,0,0,0.35);color:#fff;font-size:13px;font-family:inherit;
+}
+textarea.input{resize:vertical;min-height:70px;}
+select.input{cursor:pointer;}
+.label{font-size:12px;color:#bbb;margin-bottom:5px;display:block;font-weight:700;}
+.price{
+  background:rgba(250,204,21,0.08);border:2px dashed rgba(250,204,21,0.4);
+  border-radius:11px;padding:13px;margin-top:10px;text-align:center;
+}
+.price-val{font-size:19px;font-weight:900;color:var(--primary);}
+
+/* ===== هیرو ===== */
+.hero{text-align:center;padding:20px 10px 15px;}
+.hero-icon{
+  width:110px;height:110px;border-radius:26px;
+  box-shadow:0 0 40px var(--primary-glow),0 15px 30px rgba(0,0,0,0.5);
+  border:2px solid rgba(250,204,21,0.3);margin-bottom:14px;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-10px) rotate(3deg);}}
+.hero h2{
+  font-size:clamp(2rem,8vw,3rem);font-weight:900;line-height:1.1;
+  letter-spacing:-1px;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff,var(--primary),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 5px 15px rgba(250,204,21,0.2));
+}
+.hero p{font-size:13px;color:var(--muted);max-width:500px;margin:0 auto 18px;}
+
+/* ===== تبلیغ ===== */
+.ad{
+  background:rgba(250,204,21,0.06);border:1.5px solid rgba(250,204,21,0.35);
+  border-radius:11px;padding:13px;margin-bottom:8px;
+}
+.ad-text{font-size:13px;line-height:1.7;color:#fff;}
+.ad-footer{
+  display:flex;justify-content:space-between;margin-top:8px;
+  padding-top:7px;border-top:1px dashed rgba(250,204,21,0.25);
+  font-size:11px;color:#999;
+}
+.ad-contact{color:var(--green);font-weight:900;}
+.ad-timer{color:var(--primary);font-weight:900;}
+
+/* ===== اخبار ===== */
+.news{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.news:last-child{border-bottom:none;}
+.news-date{font-size:10px;color:var(--green);margin-bottom:5px;font-weight:900;}
+.news-text{font-size:13px;line-height:1.8;color:#ddd;}
+.copy-btn{
+  background:rgba(34,197,94,0.15);border:1px solid var(--green);color:var(--green);
+  padding:5px 10px;border-radius:8px;font-size:11px;font-family:inherit;
+  cursor:pointer;margin-top:6px;
+}
+
+/* ===== فروشگاه ===== */
+.prod{
+  background:rgba(168,85,247,0.08);border:1.5px solid rgba(168,85,247,0.4);
+  border-radius:11px;padding:13px;margin-bottom:8px;
+}
+.prod-name{font-size:13px;font-weight:900;color:var(--purple);margin-bottom:6px;}
+.prod-price{font-size:16px;font-weight:900;color:var(--primary);margin-bottom:6px;}
+.prod-desc{font-size:12px;color:#ccc;line-height:1.7;margin-bottom:9px;}
+.prod-order{
+  display:block;background:linear-gradient(135deg,var(--primary),#f59e0b);
+  color:#000;text-align:center;padding:10px;border-radius:9px;
+  text-decoration:none;font-size:12px;font-weight:900;
+}
+
+/* ===== FAQ ===== */
+.faq-item{border-bottom:1px solid rgba(255,255,255,0.06);padding:10px 0;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{
+  width:100%;background:transparent;border:none;color:var(--primary);
+  font-size:13px;font-weight:900;text-align:right;cursor:pointer;
+  padding:6px 0;font-family:inherit;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.faq-icon{font-size:18px;transition:transform .3s;}
+.faq-item.active .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;
+  font-size:12px;color:#ccc;line-height:1.8;padding:0;
+}
+.faq-item.active .faq-a{max-height:300px;padding:6px 0 4px;}
+
+/* ===== اسکرین‌شات ===== */
+.screenshots-track{
+  display:flex;gap:12px;overflow-x:auto;padding:8px 4px 16px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--primary) transparent;
+}
+.screenshots-track::-webkit-scrollbar{height:5px;}
+.screenshots-track::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px;}
+.screenshots-track::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);}
+.screenshot-item{
+  flex:0 0 auto;width:82%;max-width:420px;scroll-snap-align:center;
+  border-radius:14px;overflow:hidden;border:1px solid var(--border);
+  background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+.screenshot-item img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;}
+
+/* ===== نقشه راه ===== */
+.roadmap{position:relative;padding-right:28px;margin-top:10px;}
+.roadmap::before{content:'';position:absolute;right:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--primary),var(--purple),transparent);}
+.roadmap-item{position:relative;margin-bottom:18px;}
+.roadmap-dot{
+  position:absolute;right:-28px;top:6px;width:14px;height:14px;
+  border-radius:50%;background:var(--surface);border:3px solid var(--muted);
+  box-shadow:0 0 0 3px var(--bg);
+}
+.roadmap-item.done .roadmap-dot{background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px var(--bg),0 0 12px var(--green);}
+.roadmap-item.next .roadmap-dot{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 3px var(--bg),0 0 12px var(--primary-glow);animation:pulse-dot 2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 3px var(--bg),0 0 12px var(--primary-glow);}50%{box-shadow:0 0 0 3px var(--bg),0 0 26px var(--primary-glow);}}
+.roadmap-content{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:11px;padding:12px 14px;}
+.roadmap-version{
+  display:inline-block;font-size:11px;font-weight:900;color:var(--primary);
+  background:rgba(250,204,21,0.1);padding:2px 9px;border-radius:7px;margin-bottom:5px;
+}
+.roadmap-item.done .roadmap-version{color:var(--green);background:rgba(34,197,94,0.1);}
+.roadmap-content h4{color:#fff;font-size:14px;margin-bottom:4px;}
+.roadmap-content p{color:var(--muted);font-size:12px;}
+
+/* ===== ویژگی‌ها ===== */
+.feature-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px;background:rgba(255,255,255,0.03);
+  border-radius:10px;margin-bottom:8px;border-right:3px solid var(--primary);
+}
+.feature-icon{font-size:22px;flex-shrink:0;}
+.feature-text strong{color:#fff;font-size:13px;display:block;margin-bottom:3px;}
+.feature-text span{color:var(--muted);font-size:12px;line-height:1.7;}
+
+/* ===== درباره ===== */
+.about-box{text-align:center;padding:8px 0;}
+.about-box p{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.9;}
+.email-btn{
+  display:inline-block;max-width:100%;word-break:break-all;
+  color:var(--primary);font-size:13px;font-weight:900;text-decoration:none;
+  padding:11px 20px;background:rgba(250,204,21,0.05);
+  border:1px solid rgba(250,204,21,0.3);border-radius:10px;
+}
+
+/* ===== فوتر ===== */
+.footer{text-align:center;color:#555;font-size:11px;padding:20px 0 5px;}
+
+/* ===== تب‌بار پایین ===== */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(22,33,62,0.95);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:flex;justify-content:space-around;
+  padding:8px 0;border-top:2px solid var(--primary);
+  z-index:1000;box-shadow:0 -5px 30px rgba(0,0,0,0.5);
+}
+.nav a{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  text-decoration:none;color:#888;font-size:9px;font-family:inherit;
+  padding:4px 5px;transition:color .25s;border-radius:8px;
+}
+.nav a.active{color:var(--primary);}
+.nav a .ic{font-size:19px;transition:transform .25s;}
+.nav a.active .ic{transform:scale(1.15);filter:drop-shadow(0 0 8px var(--primary-glow));}
+
+/* ===== بخش‌ها ===== */
+.sec{display:none;animation:fadeIn .4s ease;}
+.sec.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== رویداد ===== */
+.event-banner{
+  background:linear-gradient(135deg,var(--pink),var(--primary));
+  border-radius:12px;padding:14px;margin-bottom:10px;text-align:center;
+}
+.event-title{font-size:14px;font-weight:900;color:#000;margin-bottom:4px;}
+.event-desc{font-size:12px;color:#000;opacity:.85;margin-bottom:6px;}
+.event-timer{font-size:15px;font-weight:900;color:#000;letter-spacing:1px;}
+</style>
 </head>
 <body>
-    <div>
-        <h2>در حال انتقال به سایت اصلی...</h2>
-        <p>اگر منتقل نشدید، <a href="https://http://rushcity.dpdns.org" style="color: #fff;">اینجا کلیک کنید</a>.</p>
+
+<!-- ===== لودینگ ===== -->
+<div id="preloader">
+  <div class="loader-logo">RUSH CITY</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- ===== هدر کارتی ===== -->
+<div class="header">
+  <h1>RUSH CITY</h1>
+  <div class="sub">ماجراجویی آنلاین سه‌بعدی</div>
+</div>
+
+<!-- ============================================= -->
+<!-- 🏠 تب خانه -->
+<!-- ============================================= -->
+<div class="sec active" id="home">
+
+  <div id="eventBox"></div>
+
+  <div class="card">
+    <div class="hero">
+      <img src="images/icon.png" alt="Rush City" class="hero-icon" onerror="this.src='https://placehold.co/150x150/18181b/facc15?text=RC'">
+      <h2>RUSH CITY</h2>
+      <p>شغل بگیر، بساز، غذا بپز و با دوستات توی یه شهر زنده بازی کن!</p>
+      
+      <!-- 👇 دکمه‌های دانلود (هم مایکت هم مستقیم) 👇 -->
+      <div style="display:flex; flex-direction:column; gap:8px; max-width:280px; margin:0 auto;">
+        <a href="https://myket.ir/app/com.rushcity.game" class="btn btn-pulse" style="margin:0;">
+          ⬇️ دانلود از مایکت
+        </a>
+        <a href="https://raw.githubusercontent.com/rushcitydev/rushcity-site/main/RushCity_final.apk" download class="btn btn-green" style="margin:0;">
+          ⬇️ دانلود مستقیم (APK)
+        </a>
+      </div>
+      
     </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💬 ارتباط با ما</div>
+    <div class="btn-row">
+      <a href="https://rubika.ir/haj_hoseiin1" class="btn btn-red" target="_blank">👤 پشتیبانی</a>
+      <a href="https://rubika.ir/RushCity" class="btn" target="_blank">📢 کانال</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📢 تبلیغات فعال</div>
+    <div id="homeAdsBox"><div class="loading">⏳ در حال بارگذاری...</div></div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- 🎮 تب گیم‌پلی -->
+<!-- ============================================= -->
+<div class="sec" id="gameplay">
+
+  <div class="card">
+    <div class="card-title">🌍 دنیای راش سیتی</div>
+    <div class="feature-item">
+      <span class="feature-icon">🌾</span>
+      <div class="feature-text">
+        <strong>کشاورزی</strong>
+        <span>گندم بکار، بزرگ کن و برداشت کن تا آشپز برات غذا درست کنه.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🪓</span>
+      <div class="feature-text">
+        <strong>جمع‌آوری منابع</strong>
+        <span>برو توی جنگل درخت بزن، توی معدن سنگ بکن و ابزار بساز.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🍳</span>
+      <div class="feature-text">
+        <strong>رستوران و آشپزی</strong>
+        <span>روی صندلی بشین، از آشپز سفارش بده و گرسنگی‌ت رو برطرف کن.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🌐</span>
+      <div class="feature-text">
+        <strong>مولتی‌پلیر</strong>
+        <span>با دوستات توی یه شهر بازی کن، با هم کار کنید و چت کنید.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📸 نگاهی به بازی</div>
+    <div class="screenshots-track">
+      <div class="screenshot-item">
+        <img src="images/screenshot1.jpg" alt="گیم‌پلی" loading="lazy" onerror="this.src='https://placehold.co/600x350/18181b/facc15?text=Screenshot+1'">
+      </div>
+      <div class="screenshot-item">
+        <img src="images/screenshot2.jpg" alt="شهر" loading="lazy" onerror="this.src='https://placehold.co/600x350/18181b/3b82f6?text=Screenshot+2'">
+      </div>
+      <div class="screenshot-item">
+        <img src="images/screenshot3.jpg" alt="رستوران" loading="lazy" onerror="this.src='https://placehold.co/600x350/18181b/a855f7?text=Screenshot+3'">
+      </div>
+      <div class="screenshot-item">
+        <img src="images/screenshot4.jpg" alt="مولتی‌پلیر" loading="lazy" onerror="this.src='https://placehold.co/600x350/18181b/ec4899?text=Screenshot+4'">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛠️ راهنمای گیم‌پلی</div>
+    <div class="faq-item">
+      <button class="faq-q">شغل‌ها و اقتصاد <span class="faq-icon">+</span></button>
+      <div class="faq-a">
+        <p><strong>چوب‌بر:</strong> با دکمه تعامل به درخت‌ها ضربه بزن.</p>
+        <p><strong>معدن‌کار (۱۰۰ سکه):</strong> سنگ‌ها را بشکن و طلا پیدا کن.</p>
+        <p><strong>کشاورز (۱۵۰ سکه):</strong> گندم‌های طلایی را برداشت کن.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">آشپز (NPC) <span class="faq-icon">+</span></button>
+      <div class="faq-a">
+        <p><strong>فروش منابع:</strong> چوب و گندم خود را به آشپز بفروش.</p>
+        <p><strong>سفارش:</strong> روی صندلی بنشین تا سفارشت را بگیرد.</p>
+        <p><strong>پختن:</strong> صبر کن تا غذا را بپزد و تحویلت دهد.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">کرفتینگ <span class="faq-icon">+</span></button>
+      <div class="faq-a">
+        <p><strong>ساخت ابزار:</strong> با دکمه چکش ابزارهای بهتر بساز.</p>
+        <p><strong>سطح (XP):</strong> با کار کردن XP بگیر و قوی‌تر شو.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ نقشه راه</div>
+    <div class="roadmap">
+      <div class="roadmap-item done">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <span class="roadmap-version">v۱.۰.۰</span>
+          <h4>انتشار اولیه 🎉</h4>
+          <p>شهر سه‌بعدی، شغل‌ها، رستوران، مولتی‌پلیر و کرفتینگ</p>
+        </div>
+      </div>
+      <div class="roadmap-item next">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <span class="roadmap-version">v۱.۱.۰ — به‌زودی</span>
+          <h4>دشمن و مبارزه ⚔️</h4>
+          <p>سیستم مبارزه، Health Bar و دشمن‌های جدید</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <span class="roadmap-version">v۱.۲.۰</span>
+          <h4>چرخه روز و شب 🌙</h4>
+          <p>تغییر روشنایی و روشن شدن چراغ‌های شهر</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <span class="roadmap-version">v۱.۳.۰</span>
+          <h4>ماشین و رانندگی 🚗</h4>
+          <p>اضافه شدن ماشین و قابلیت رانندگی</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <span class="roadmap-version">v۲.۰.۰</span>
+          <h4>سرور اختصاصی 🌐</h4>
+          <p>مهاجرت از P2P به سرور اختصاصی Node.js</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- 📥 تب دانلود -->
+<!-- ============================================= -->
+<div class="sec" id="download">
+
+  <div class="card" style="text-align:center;">
+    <div class="card-title">📦 دانلود راش سیتی</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">دریافت آخرین نسخه بازی</p>
+    
+    <!-- 👇 لینک دانلود مستقیم از گیت‌هاب خودت 👇 -->
+    <a href="https://raw.githubusercontent.com/rushcitydev/rushcity-site/main/RushCity_final.apk" download class="dl dl-vip">⬇️ دانلود مستقیم APK</a>
+    
+    <a href="https://myket.ir/app/com.rushcity.game" class="dl dl-dark" target="_blank">🅼 مایکت</a>
+    <div class="price" style="margin-top:14px;">
+      <div style="font-size:11px;color:#999;margin-bottom:4px;">⚠️ هشدار نصب</div>
+      <div style="font-size:12px;color:#fbbf24;line-height:1.7;">برای نصب، گزینه «نصب از منابع ناشناس» را فعال کنید.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 اطلاعات نسخه</div>
+    <div class="feature-item">
+      <span class="feature-icon">📱</span>
+      <div class="feature-text">
+        <strong>پکیج</strong>
+        <span>com.rushcity.game</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🔢</span>
+      <div class="feature-text">
+        <strong>نسخه</strong>
+        <span>۱.۰.۰</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🎂</span>
+      <div class="feature-text">
+        <strong>رده سنی</strong>
+        <span>+۷ (ESRA)</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">📲</span>
+      <div class="feature-text">
+        <strong>سیستم موردنیاز</strong>
+        <span>اندروید ۷ و بالاتر</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- 📰 تب اخبار -->
+<!-- ============================================= -->
+<div class="sec" id="news">
+
+  <div class="card">
+    <div class="card-title">📰 آخرین اخبار</div>
+    <div id="newsBox"><div class="loading">⏳ در حال بارگذاری...</div></div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- 🛒 تب فروشگاه -->
+<!-- ============================================= -->
+<div class="sec" id="shop">
+
+  <div class="card">
+    <div class="card-title">🛒 فروشگاه</div>
+    <div id="shopBox"><div class="loading">⏳ در حال بارگذاری...</div></div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- 📢 تب تبلیغات -->
+<!-- ============================================= -->
+<div class="sec" id="ads">
+
+  <div class="card">
+    <div class="card-title">✍️ ثبت تبلیغ</div>
+    <label class="label">متن تبلیغ *</label>
+    <textarea id="adText" class="input" placeholder="متن تبلیغ..." style="margin-bottom:8px;"></textarea>
+    <label class="label">آیدی تماس *</label>
+    <input type="text" id="adContact" class="input" placeholder="@your_id" style="margin-bottom:8px;">
+    <label class="label">مدت زمان *</label>
+    <select id="adDays" class="input" style="margin-bottom:8px;">
+      <option value="1">۱ روز — ۲۰,۰۰۰ تومان</option>
+      <option value="2">۲ روز — ۴۰,۰۰۰ تومان</option>
+      <option value="3">۳ روز — ۶۰,۰۰۰ تومان</option>
+      <option value="4">۴ روز — ۸۰,۰۰۰ تومان</option>
+      <option value="5">۵ روز — ۱۰۰,۰۰۰ تومان</option>
+      <option value="6">۶ روز — ۱۲۰,۰۰۰ تومان</option>
+      <option value="7">۷ روز — ۱۴۰,۰۰۰ تومان</option>
+    </select>
+    <div class="price">
+      <div style="font-size:11px;color:#999;margin-bottom:4px;">💰 مبلغ قابل پرداخت:</div>
+      <div class="price-val" id="priceValue">۲۰,۰۰۰ تومان</div>
+    </div>
+    <button class="btn" id="submitAdBtn">📢 ثبت درخواست</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ℹ️ قوانین تبلیغات</div>
+    <div class="feature-item">
+      <span class="feature-icon">✅</span>
+      <div class="feature-text">
+        <strong>تایید محتوا</strong>
+        <span>متن تبلیغ قبل از انتشار بررسی می‌شود.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">💳</span>
+      <div class="feature-text">
+        <strong>پرداخت</strong>
+        <span>پس از تایید، مبلغ را به کارت اعلامی واریز کنید.</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">📤</span>
+      <div class="feature-text">
+        <strong>ارسال رسید</strong>
+        <span>عکس رسید را به پشتیبانی روبیکا ارسال کنید.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- ❓ تب سوالات -->
+<!-- ============================================= -->
+<div class="sec" id="faq">
+
+  <div class="card">
+    <div class="card-title">❓ سوالات متداول</div>
+    <div class="faq-item">
+      <button class="faq-q">آیا راش سیتی رایگانه؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>بله! راش سیتی کاملاً رایگان است و هیچ‌گونه پرداخت درون‌برنامه‌ای اجباری ندارد.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">مولتی‌پلیر چطور کار می‌کنه؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>مولتی‌پلیر با تکنولوژی PeerJS (P2P) کار می‌کند. کافیست با دوستت کد اتاق را به اشتراک بگذاری.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">آیا به اینترنت پرسرعت نیاز دارم؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>برای بخش تک‌نفره اصلاً به اینترنت نیاز نداری. فقط برای مولتی‌پلیر به اتصال پایدار نیاز داری.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">روی چه دستگاه‌هایی اجرا می‌شه؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>روی اندروید ۷ و بالاتر اجرا می‌شود. حتی روی گوشی‌های کم‌قدرت هم روان کار می‌کند.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">چطور باگ یا پیشنهاد بدم؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>می‌تونی از طریق ایمیل hoseinheidari1029@gmail.com یا پشتیبانی روبیکا با ما در ارتباط باشی.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">پیشرفت بازی ذخیره می‌شه؟ <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>بله! پیشرفت بازی به‌صورت خودکار روی دستگاهت ذخیره می‌شود.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👥 درباره استودیو</div>
+    <div class="about-box">
+      <p><strong>Rush City Studio</strong> یک استودیوی مستقل است که با هدف خلق تجربه‌های جدید در دنیای بازی‌های موبایلی فعالیت می‌کند. موتور <strong>Three.js</strong> به ما کمک کرد تا یک تجربه آنلاین روان را بدون نیاز به سخت‌افزار قوی بسازیم.</p>
+      <p>برای ارتباط با ما:</p>
+      <a href="mailto:hoseinheidari1029@gmail.com" class="email-btn">hoseinheidari1029@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== فوتر ===== -->
+<div class="footer">© ۲۰۲۶ Rush City Studio — تمامی حقوق محفوظ است.</div>
+
+<!-- ===== تب‌بار پایین ===== -->
+<nav class="nav">
+  <a href="#" class="active" data-tab="home"><span class="ic">🏠</span>خانه</a>
+  <a href="#" data-tab="gameplay"><span class="ic">🎮</span>گیم‌پلی</a>
+  <a href="#" data-tab="download"><span class="ic">📥</span>دانلود</a>
+  <a href="#" data-tab="news"><span class="ic">📰</span>اخبار</a>
+  <a href="#" data-tab="shop"><span class="ic">🛒</span>فروشگاه</a>
+  <a href="#" data-tab="ads"><span class="ic">📢</span>تبلیغ</a>
+</nav>
+
+<!-- ===== Supabase SDK ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// ========================================
+// Supabase Config (پروژه جدید rushcity-db)
+// ========================================
+var SUPABASE_URL = 'https://pqauenlqmyrjiovcwqca.supabase.co';
+var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxYXVlbmxxbXlyamlvdmN3cWNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NTQxMzcsImV4cCI6MjEwODIzMDEzN30.juWVZ2V--p2Zbwjvn9ukU2ioUZOr9lErzvCa-4koJYw';
+var PRICE_PER_DAY = 20000;
+var db = null;
+var eventTimer = null;
+
+function $(id){ return document.getElementById(id); }
+
+// ========================================
+// ۱. لودینگ
+// ========================================
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var p = $('preloader');
+    if (p) p.classList.add('hidden');
+  }, 900);
+});
+
+// ========================================
+// ۲. منوی تب‌بار
+// ========================================
+function initMenu(){
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function(e){
+      e.preventDefault();
+      var tab = this.getAttribute('data-tab');
+      var secs = document.querySelectorAll('.sec');
+      for (var j = 0; j < secs.length; j++) secs[j].classList.remove('active');
+      var t = $(tab);
+      if (t) t.classList.add('active');
+      var all = document.querySelectorAll('.nav a');
+      for (var k = 0; k < all.length; k++) all[k].classList.remove('active');
+      this.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tab === 'home') { loadHomeAds(); loadEvents(); }
+      if (tab === 'news') loadNews();
+      if (tab === 'shop') loadShop();
+    });
+  }
+}
+
+// ========================================
+// ۳. اخبار (از Supabase)
+// ========================================
+function loadNews(){
+  if (!db) return;
+  var box = $('newsBox');
+  if (!box) return;
+  box.innerHTML = '<div class="loading">⏳ در حال بارگذاری...</div>';
+  db.from('news').select('*').order('id', { ascending: false }).then(function(res){
+    if (res.error) { box.innerHTML = '<div class="loading-err">❌ ' + res.error.message + '</div>'; return; }
+    if (!res.data || res.data.length === 0) {
+      box.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">هنوز خبری ثبت نشده.</p>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < res.data.length; i++) {
+      var d = res.data[i];
+      html += '<div class="news">';
+      if (d.date) html += '<div class="news-date">📅 ' + d.date + '</div>';
+      html += '<div class="news-text">' + d.text + '</div>';
+      var txt = d.text || '';
+      var m = txt.match(/کد[:\s]*([A-Z0-9_-]{3,})/i);
+      if (m && m[1]) html += '<button class="copy-btn" data-code="' + m[1] + '">📋 کپی کد</button>';
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    var btns = document.querySelectorAll('[data-code]');
+    for (var c = 0; c < btns.length; c++) {
+      btns[c].onclick = function(){
+        var code = this.getAttribute('data-code');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(function(){ alert('✅ کد کپی شد: ' + code); });
+        } else {
+          prompt('کد رو کپی کن:', code);
+        }
+      };
+    }
+  });
+}
+
+// ========================================
+// ۴. فروشگاه (از Supabase)
+// ========================================
+function loadShop(){
+  if (!db) return;
+  var box = $('shopBox');
+  if (!box) return;
+  box.innerHTML = '<div class="loading">⏳ در حال بارگذاری...</div>';
+  db.from('products').select('*').order('id', { ascending: false }).then(function(res){
+    if (res.error) { box.innerHTML = '<div class="loading-err">❌ ' + res.error.message + '</div>'; return; }
+    if (!res.data || res.data.length === 0) {
+      box.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">هنوز محصولی ثبت نشده.</p>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < res.data.length; i++) {
+      var p = res.data[i];
+      html += '<div class="prod">';
+      html += '<div class="prod-name">📦 ' + p.name + '</div>';
+      html += '<div class="prod-price">💰 ' + p.price + '</div>';
+      if (p.description) html += '<div class="prod-desc">' + p.description + '</div>';
+      var contact = (p.contact || '').replace('@', '');
+      html += '<a href="https://rubika.ir/' + contact + '" class="prod-order" target="_blank">🛒 سفارش سریع</a>';
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  });
+}
+
+// ========================================
+// ۵. رویداد (از Supabase)
+// ========================================
+function loadEvents(){
+  if (!db) return;
+  var box = $('eventBox');
+  if (!box) return;
+  var now = new Date().toISOString();
+  db.from('events').select('*').gt('end_date', now).order('end_date', { ascending: true }).limit(1).then(function(res){
+    if (res.error || !res.data || res.data.length === 0) { box.innerHTML = ''; return; }
+    var ev = res.data[0];
+    box.innerHTML = '<div class="event-banner">' +
+      '<div class="event-title">🎉 ' + ev.title + '</div>' +
+      '<div class="event-desc">' + (ev.description || '') + '</div>' +
+      '<div class="event-timer" id="evTimer">⏳ ...</div>' +
+      '</div>';
+    startTimer(new Date(ev.end_date));
+  });
+}
+
+function startTimer(endDate){
+  if (eventTimer) clearInterval(eventTimer);
+  function update(){
+    var diff = endDate.getTime() - new Date().getTime();
+    var el = $('evTimer');
+    if (!el) return;
+    if (diff <= 0) { el.textContent = '⏰ رویداد به پایان رسید'; clearInterval(eventTimer); return; }
+    var days = Math.floor(diff / 86400000);
+    var hours = Math.floor((diff % 86400000) / 3600000);
+    var mins = Math.floor((diff % 3600000) / 60000);
+    var secs = Math.floor((diff % 60000) / 1000);
+    el.textContent = '⏳ ' + days + ' روز و ' + hours + ':' + mins + ':' + secs;
+  }
+  update();
+  eventTimer = setInterval(update, 1000);
+}
+
+// ========================================
+// ۶. تبلیغات فعال (از Supabase)
+// ========================================
+function buildAdHtml(ads){
+  var html = '';
+  for (var i = 0; i < ads.length; i++) {
+    var a = ads[i];
+    var t = '';
+    if (a.expires_at) {
+      var diff = new Date(a.expires_at) - new Date();
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      t = d > 0 ? d + ' روز' : (h > 0 ? h + ' ساعت' : 'کمتر از ۱ ساعت');
+    } else {
+      t = a.days + ' روز';
+    }
+    html += '<div class="ad">';
+    html += '<div class="ad-text">' + a.text + '</div>';
+    html += '<div class="ad-footer"><span>👤 <span class="ad-contact">' + a.contact + '</span></span>';
+    html += '<span class="ad-timer">⏳ ' + t + '</span></div></div>';
+  }
+  return html;
+}
+
+function loadHomeAds(){
+  if (!db) return;
+  var box = $('homeAdsBox');
+  if (!box) return;
+  box.innerHTML = '<div class="loading">⏳ در حال بارگذاری...</div>';
+  var now = new Date().toISOString();
+  db.from('ads').select('*').eq('status', 'active').gt('expires_at', now).order('id', { ascending: false }).then(function(res){
+    if (res.error) { box.innerHTML = '<div class="loading-err">❌ ' + res.error.message + '</div>'; return; }
+    if (!res.data || res.data.length === 0) {
+      box.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">هنوز تبلیغ فعالی نیست.</p>';
+      return;
+    }
+    box.innerHTML = buildAdHtml(res.data);
+  });
+}
+
+// ========================================
+// ۷. فرم ثبت تبلیغ
+// ========================================
+function updatePrice(){
+  var days = Number($('adDays').value);
+  var el = $('priceValue');
+  if (el) el.textContent = (days * PRICE_PER_DAY).toLocaleString('fa-IR') + ' تومان';
+}
+
+function submitAd(){
+  if (!db) { alert('❌ دیتابیس آماده نیست.'); return; }
+  var text = $('adText').value.trim();
+  var contact = $('adContact').value.trim();
+  var days = Number($('adDays').value);
+
+  if (!text) { alert('❌ متن تبلیغ رو بنویس!'); return; }
+  if (text.length < 10) { alert('❌ متن تبلیغ باید حداقل ۱۰ حرف باشه!'); return; }
+  if (!contact) { alert('❌ آیدی تماس رو بنویس!'); return; }
+
+  db.from('ads').insert([{
+    text: text,
+    contact: contact,
+    days: days,
+    price: days * PRICE_PER_DAY,
+    status: 'pending',
+    expires_at: null
+  }]).then(function(res){
+    if (res.error) { alert('❌ خطا: ' + res.error.message); return; }
+    $('adText').value = '';
+    $('adContact').value = '';
+    alert('✅ ثبت شد!\n\nمبلغ: ' + (days * PRICE_PER_DAY).toLocaleString('fa-IR') + ' تومان\n\nعکس رسید رو به پشتیبانی بفرست:\n@haj_hoseiin1');
+  });
+}
+
+// ========================================
+// ۸. آکاردئون FAQ
+// ========================================
+function initFaq(){
+  var qs = document.querySelectorAll('.faq-q');
+  for (var i = 0; i < qs.length; i++) {
+    qs[i].addEventListener('click', function(){
+      var item = this.parentElement;
+      var was = item.classList.contains('active');
+      var all = document.querySelectorAll('.faq-item');
+      for (var j = 0; j < all.length; j++) all[j].classList.remove('active');
+      if (!was) item.classList.add('active');
+    });
+  }
+}
+
+// ========================================
+// ۹. راه‌اندازی
+// ========================================
+function initApp(){
+  if (typeof window.supabase === 'undefined') {
+    setTimeout(initApp, 500);
+    return;
+  }
+
+  try {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  } catch (e) {
+    console.error('Supabase init error:', e);
+  }
+
+  initMenu();
+  initFaq();
+
+  var adDays = $('adDays');
+  if (adDays) { adDays.addEventListener('change', updatePrice); updatePrice(); }
+
+  var submitBtn = $('submitAdBtn');
+  if (submitBtn) submitBtn.addEventListener('click', submitAd);
+
+  loadHomeAds();
+  loadEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+
 </body>
-</html>
+ </html>
